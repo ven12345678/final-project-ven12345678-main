@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.control.Button?>
+<AnchorPane fx:id="rootPane" prefHeight="905.0" prefWidth="977.0" stylesheets="@Styles.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="my.resq.app.view.DashboardController">
+
+    <children>
+
+        <!-- Background Image -->
+        <ImageView fx:id="backgroundImage" fitHeight="915.0" fitWidth="980.0" preserveRatio="false" AnchorPane.bottomAnchor="-10.0" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="-3.0" AnchorPane.topAnchor="0" />
+
+        <!-- Foreground content container -->
+        <VBox alignment="TOP_CENTER" spacing="20.0" style="-fx-background-color: transparent; -fx-padding: 20;" AnchorPane.leftAnchor="30.0" AnchorPane.rightAnchor="30.0" AnchorPane.topAnchor="30.0">
+
+            <!-- Welcome message -->
+            <HBox alignment="CENTER" spacing="10.0">
+                <Label fx:id="welcomeLabel" style="-fx-font-size: 45px; -fx-font-weight: bold; -fx-text-fill: #ffffff;" text="Welcome!" alignment="CENTER"/>
+            </HBox>
+
+            <!-- Background container with rounded white rectangle -->
+            <StackPane alignment="TOP_CENTER">
+                <!-- Background Rectangle -->
+                <Region style="-fx-background-color: rgba(255,255,255,0.7); -fx-background-radius: 20;"
+                        StackPane.alignment="TOP_CENTER"
+                        maxWidth="Infinity"
+                        maxHeight="Infinity"
+                        VBox.vgrow="ALWAYS"/>
+
+                <!-- Foreground content -->
+                <VBox alignment="TOP_CENTER" spacing="20.0">
+                    <padding>
+                        <Insets top="20.0" right="20.0" bottom="20.0" left="20.0" />
+                    </padding>
+
+                    <!-- SDG 2 Support Banner -->
+                    <HBox alignment="CENTER" prefHeight="120.0" style="-fx-background-image: url('/images/BannerBackground.png'); -fx-background-size: cover; -fx-background-position: center; -fx-padding: 20; -fx-background-radius: 15; -fx-cursor: hand;">
+                        <VBox alignment="CENTER" spacing="5.0">
+                            <Label style="-fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: rgba(0,0,0,0.75);" text="Support SDG 2: Zero Hunger Starts With You" />
+                            <Label style="-fx-font-size: 26px; -fx-text-fill: rgba(0,0,0,0.75);" text="help us feed the future." />
+                        </VBox>
+                    </HBox>
+
+                    <!-- Dashboard Widgets -->
+                    <HBox fx:id="dashboardHBox" alignment="CENTER" spacing="0.0">
+                        <padding><Insets bottom="10.0" left="0.0" right="0.0" top="10.0" /></padding>
+
+                        <!-- Widget 1 -->
+                        <VBox alignment="TOP_LEFT" prefWidth="230.0" spacing="5.0" styleClass="card">
+                            <Label style="-fx-font-weight: bold; -fx-font-size: 18px;" text="Your Recent Claims" />
+                            <ListView fx:id="recentClaimsList" prefHeight="100.0"/>
+                        </VBox>
+
+                        <Region HBox.hgrow="ALWAYS" />
+
+                        <!-- Widget 2 -->
+                        <VBox alignment="TOP_LEFT" prefWidth="230.0" spacing="5.0" styleClass="card">
+                            <Label style="-fx-font-weight: bold; -fx-font-size: 18px;" text="Donation Impact" />
+                            <Label fx:id="donationImpactLabel" prefHeight="100.0" style="-fx-background-color: white"/>
+                        </VBox>
+
+                        <Region HBox.hgrow="ALWAYS" />
+
+                        <!-- Widget 3 -->
+                        <VBox alignment="TOP_LEFT" prefWidth="230.0" prefHeight="100.0" spacing="5.0" styleClass="card">
+                            <Label style="-fx-font-weight: bold; -fx-font-size: 18px;" text="Expiring Soon" />
+                            <HBox alignment="CENTER" spacing="10.0">
+                                <Button fx:id="leftButton" text="❮" prefWidth="30" style="-fx-font-size: 16px;" />
+
+                                <VBox alignment="CENTER" spacing="5.0">
+                                    <ImageView fx:id="expiringImageView"
+                                               fitWidth="160"
+                                               fitHeight="90"
+                                               preserveRatio="true" />
+                                    <Label fx:id="expiringNameLabel"
+                                           style="-fx-font-size: 14px; -fx-font-weight: bold;"
+                                           text="Item name" />
+                                </VBox>
+                                <Button fx:id="rightButton" text="❯" prefWidth="30" style="-fx-font-size: 16px;" />
+                            </HBox>
+                        </VBox>
+
+                        <Region HBox.hgrow="ALWAYS" />
+
+                        <!-- Widget 4 -->
+                        <VBox alignment="TOP_LEFT" prefWidth="230.0" spacing="5.0" styleClass="card">
+                            <Label style="-fx-font-weight: bold; -fx-font-size: 18px;" text="Nutrition Earned"/>
+                            <Label fx:id="nutritionEarnedLabel" prefHeight="100.0" style="-fx-background-color: white"/>
+                        </VBox>
+                    </HBox>
+
+                    <!-- Recent Activity -->
+                    <VBox spacing="10.0" styleClass="card">
+                        <padding><Insets bottom="10.0" left="10.0" right="10.0" top="10.0" /></padding>
+                        <Label style="-fx-font-weight: bold; -fx-font-size: 18px;" text="Recent Activity" />
+                        <ListView fx:id="activityListView" prefHeight="150.0" />
+                    </VBox>
+                </VBox>
+            </StackPane>
+
+        </VBox>
+
+    </children>
+</AnchorPane>

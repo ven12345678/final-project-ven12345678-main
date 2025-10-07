@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<HBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="my.resq.app.view.NavigationBarController"
+      spacing="20"
+      alignment="CENTER"
+      prefHeight="80"
+      styleClass="navbar">
+
+    <padding>
+        <Insets top="5" right="20" bottom="5" left="20"/>
+    </padding>
+
+    <children>
+        <!-- Logo on the left -->
+        <ImageView fx:id="logoImage"
+                   fitHeight="80"
+                   preserveRatio="true"
+                   pickOnBounds="true">
+            <image>
+                <Image url="@/images/Logo.png"/>
+            </image>
+        </ImageView>
+
+        <!-- Spacer to push the buttons to center -->
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <!-- Centered Buttons -->
+        <HBox spacing="20" alignment="CENTER">
+            <children>
+                <Button text="Claim" onAction="#goClaim" prefHeight="50"/>
+                <Button text="Donate" onAction="#goDonate" prefHeight="50"/>
+                <Button text="Claim History" onAction="#goHistory" prefHeight="50"/>
+                <Button text="Report" onAction="#goReport" prefHeight="50"/>
+            </children>
+        </HBox>
+
+        <!-- Spacer to push logout to far right -->
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <!-- Logout Button -->
+        <Button text="Logout" onAction="#logout" prefHeight="50"/>
+    </children>
+</HBox>

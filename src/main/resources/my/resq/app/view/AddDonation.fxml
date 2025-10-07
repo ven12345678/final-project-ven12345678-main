@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="my.resq.app.view.AddDonateController"
+            fx:id="addDonationView"
+            prefWidth="960" prefHeight="600">
+
+    <!-- Background stretched to full window -->
+    <ImageView fx:id="backgroundImage"
+               fitWidth="1440" fitHeight="900"
+               preserveRatio="false"
+               AnchorPane.topAnchor="0"
+               AnchorPane.bottomAnchor="0"
+               AnchorPane.leftAnchor="0"
+               AnchorPane.rightAnchor="0">
+        <image>
+            <Image url="@/images/Background.png"/>
+        </image>
+    </ImageView>
+
+    <!-- Foreground content (centered form) -->
+    <VBox spacing="20" alignment="TOP_CENTER"
+          prefWidth="960" maxWidth="960"
+          AnchorPane.topAnchor="0"
+          AnchorPane.bottomAnchor="0"
+          AnchorPane.leftAnchor="0"
+          AnchorPane.rightAnchor="0"
+          style="-fx-padding: 30 0 30 0;">
+
+        <!-- Header -->
+        <HBox spacing="10" alignment="CENTER">
+            <Button fx:id="backToCardsButton" onAction="#backToCards" text="← Back"/>
+            <Label styleClass="title" text="Donate a New Item"/>
+        </HBox>
+
+        <!-- Form Container -->
+        <VBox spacing="15" alignment="TOP_CENTER" prefWidth="900" maxWidth="900"
+              style="-fx-background-color: rgba(255,255,255,0.95);
+                     -fx-background-radius: 15;
+                     -fx-padding: 25;
+                     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 10, 0, 0, 3);">
+
+            <!-- Category -->
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Category:" styleClass="content" prefWidth="120"/>
+                <ChoiceBox fx:id="categoryBox" prefWidth="150"/>
+            </HBox>
+
+            <!-- Item Name and Type -->
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Item Name:" styleClass="content" prefWidth="120"/>
+                <TextField fx:id="itemNameField" prefWidth="200"/>
+                <Label fx:id="itemTypeLabel" text="Food Item Type:" styleClass="content" prefWidth="130"/>
+                <ChoiceBox fx:id="itemTypeBox" prefWidth="150"/>
+            </HBox>
+
+            <!-- Weight and Location -->
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Weight (g):" styleClass="content" prefWidth="120"/>
+                <TextField fx:id="weightField" prefWidth="100"/>
+                <Label text="Location:" styleClass="content" prefWidth="100"/>
+                <ChoiceBox fx:id="locationBox" prefWidth="180"/>
+            </HBox>
+
+            <!-- Expiry -->
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Expiry Date:" styleClass="content" prefWidth="120"/>
+                <DatePicker fx:id="expiryDatePicker" editable="false"/>
+            </HBox>
+
+            <!-- Food Fields -->
+            <VBox fx:id="foodFieldsBox" spacing="12" alignment="CENTER">
+                <Label style="-fx-font-weight: bold; -fx-font-size: 18px;" text="Nutrition Info (per item):"/>
+                <HBox spacing="10" alignment="CENTER">
+                    <Label text="Calories:" styleClass="content" prefWidth="90"/>
+                    <TextField fx:id="caloriesField" prefWidth="90"/>
+                    <Label text="Carbs:" styleClass="content" prefWidth="90"/>
+                    <TextField fx:id="carbohydratesField" prefWidth="90"/>
+                    <Label text="Protein:" styleClass="content" prefWidth="90"/>
+                    <TextField fx:id="proteinField" prefWidth="90"/>
+                    <Label text="Fat:" styleClass="content" prefWidth="90"/>
+                    <TextField fx:id="fatField" prefWidth="90"/>
+                </HBox>
+                <HBox spacing="10" alignment="CENTER">
+                    <Label text="Sodium:" styleClass="content" prefWidth="90"/>
+                    <TextField fx:id="sodiumField" prefWidth="90"/>
+                    <Label text="Fiber:" styleClass="content" prefWidth="90"/>
+                    <TextField fx:id="fiberField" prefWidth="90"/>
+                    <Label text="Vitamins:" styleClass="content" prefWidth="90"/>
+                    <TextField fx:id="vitaminsField" prefWidth="90"/>
+                    <Label text="Minerals:" styleClass="content" prefWidth="90"/>
+                    <TextField fx:id="mineralsField" prefWidth="90"/>
+                </HBox>
+                <Button fx:id="estimateButton" onAction="#handleEstimateNutrition" text="Estimate Nutrition"/>
+            </VBox>
+
+            <!-- Seed Fields -->
+            <VBox fx:id="seedFieldsBox" spacing="10" alignment="CENTER">
+                <Label style="-fx-font-weight: bold; -fx-font-size: 18px" text="Seed Info:"/>
+                <VBox spacing="5">
+                    <Label text="Planting Instructions:" styleClass="content"/>
+                    <TextArea fx:id="plantingInstructionsField" prefHeight="100" prefWidth="800"/>
+                </VBox>
+            </VBox>
+
+            <!-- Submit -->
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Button fx:id="submitButton" onAction="#handleSubmit" text="Submit Donation"
+                        style="-fx-font-size: 14px; -fx-padding: 10 20;"/>
+                <Label fx:id="statusLabel" textFill="green"/>
+            </HBox>
+        </VBox>
+    </VBox>
+</AnchorPane>

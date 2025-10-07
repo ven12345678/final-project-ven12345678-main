@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns:fx="http://javafx.com/fxml"
+           fx:controller="my.resq.app.view.ClaimHistoryController"
+           prefWidth="800" prefHeight="600"
+           fx:id="rootPane"
+           stylesheets="@Styles.css">
+
+    <!-- Background Image -->
+    <ImageView fx:id="backgroundImage" preserveRatio="false" fitWidth="800" fitHeight="600" opacity="0.7">
+        <image>
+            <Image url="@/images/Background.png"/>
+        </image>
+    </ImageView>
+
+    <!-- Main Content -->
+    <AnchorPane style="-fx-background-color: transparent;">
+        <children>
+            <VBox spacing="10"
+                  AnchorPane.topAnchor="20"
+                  AnchorPane.leftAnchor="20"
+                  AnchorPane.rightAnchor="20"
+                  AnchorPane.bottomAnchor="20"
+                  style="-fx-background-color: transparent;">
+
+                <!-- Title -->
+                <Label text="My Claim History" styleClass="title" />
+
+                <!-- Scrollable Card Container -->
+                <ScrollPane fx:id="scrollPane"
+                            fitToWidth="true"
+                            fitToHeight="false"
+                            VBox.vgrow="ALWAYS"
+                            styleClass="scrollPane"
+                            prefHeight="500">
+                    <content>
+                        <VBox fx:id="claimContainer"
+                              spacing="12"
+                              alignment="TOP_CENTER"
+                              style="-fx-background-color: transparent;" />
+                    </content>
+                </ScrollPane>
+            </VBox>
+        </children>
+    </AnchorPane>
+</StackPane>

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane fx:id="rootPane" stylesheets="@Styles.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="my.resq.app.view.ReportController">
+
+<children>
+
+        <!-- Background image FIRST = on bottom -->
+        <ImageView fx:id="backgroundImage"
+                   fitHeight="1502.0"
+                   fitWidth="1000"
+                   preserveRatio="false"
+                   mouseTransparent="true"
+                   StackPane.alignment="CENTER"
+                   opacity="0.7">
+            <image>
+                <Image url="@/images/Background.png" />
+            </image>
+        </ImageView>
+
+    <!-- Scrollable Content -->
+        <ScrollPane fx:id="scrollPane" fitToHeight="false" fitToWidth="true" pannable="true" prefWidth="896.0" style="-fx-background-color: transparent; -fx-background: transparent; -fx-control-inner-background: transparent;" vbarPolicy="ALWAYS" StackPane.alignment="CENTER">
+            <content>
+                <VBox fillWidth="true" spacing="20" style="-fx-background-color: transparent; -fx-background: transparent;">
+                    <padding>
+                        <Insets bottom="20" left="20" right="20" top="20" />
+                    </padding>
+
+                    <children>
+
+                        <!-- Dashboard Labels -->
+                        <Label styleClass="title" text="Admin Dashboard: Impact Report" />
+                        <Label fx:id="totalDonatedLabel" styleClass="content" text="Total Items Donated: 0" />
+                        <Label fx:id="totalClaimedLabel" styleClass="content" text="Total Items Claimed: 0" />
+                        <Label fx:id="mostDonatedItemLabel" styleClass="content" text="Most Donated Item: -" />
+                        <Label fx:id="avgClaimTimeLabel" styleClass="content" text="Average Claim Time: -" />
+                        <Label fx:id="sustainabilityLabel" styleClass="content" text="Sustainable Donations: -" />
+                        <Label fx:id="co2SavedLabel" styleClass="content" text="Estimated CO₂ Saved: -" />
+                        <Label fx:id="seedMealsLabel" styleClass="content" text="🌱 Meals grown from Seeds: -" />
+
+                        <!-- 1st row: 2 Pie Charts -->
+                        <HBox spacing="20" alignment="CENTER">
+                            <children>
+                                <StackPane>
+                                    <children>
+                                        <Region style="-fx-background-color: white; -fx-background-radius: 20; -fx-opacity: 0.9;" prefHeight="400" prefWidth="400" />
+                                        <PieChart fx:id="donationPieChart" prefHeight="400" prefWidth="400" title="Donation Breakdown" />
+                                    </children>
+                                </StackPane>
+
+                                <StackPane>
+                                    <children>
+                                        <Region style="-fx-background-color: white; -fx-background-radius: 20; -fx-opacity: 0.9;" prefHeight="400" prefWidth="400" />
+                                        <PieChart fx:id="claimPieChart" prefHeight="400" prefWidth="400" title="Claim Breakdown" />
+                                    </children>
+                                </StackPane>
+                            </children>
+                        </HBox>
+
+                        <!-- 2nd row: Bar Chart full-width -->
+                        <StackPane>
+                            <children>
+                                <Region style="-fx-background-color: white; -fx-background-radius: 20; -fx-opacity: 0.85;" prefHeight="500" prefWidth="820" />
+                                <BarChart fx:id="topItemsBarChart" barGap="5" categoryGap="10" prefHeight="500" prefWidth="820" title="Top Donated Items">
+                                    <xAxis>
+                                        <CategoryAxis label="Item Name" />
+                                    </xAxis>
+                                    <yAxis>
+                                        <NumberAxis label="Donations" />
+                                    </yAxis>
+                                </BarChart>
+                            </children>
+                        </StackPane>
+
+                        <!-- Spacer below the last chartt -->
+                        <Region prefHeight="100" />
+
+                    </children>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </children>
+</StackPane>

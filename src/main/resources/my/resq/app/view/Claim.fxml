@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+<StackPane xmlns:fx="http://javafx.com/fxml"
+           fx:controller="my.resq.app.view.ClaimController"
+           fx:id="rootPane"
+           prefWidth="1000" prefHeight="700"
+           stylesheets="@Styles.css">
+
+    <!-- Background image with ID for dynamic resizing -->
+    <ImageView fx:id="backgroundImage" preserveRatio="false" opacity="0.7">
+        <image>
+            <Image url="@/images/Background.png" />
+        </image>
+    </ImageView>
+
+    <!-- Foreground content -->
+    <AnchorPane style="-fx-background-color: transparent;">
+        <children>
+            <HBox spacing="20" fillHeight="false"
+                  AnchorPane.topAnchor="20"
+                  AnchorPane.leftAnchor="20"
+                  AnchorPane.rightAnchor="20"
+                  AnchorPane.bottomAnchor="20">
+                <children>
+                    <!-- LEFT SIDE: Filters + Item cards -->
+                    <VBox spacing="10" HBox.hgrow="ALWAYS">
+                        <children>
+                            <Label text="Available Claims" styleClass="title" />
+
+                            <HBox spacing="20">
+                                <children>
+                                    <HBox spacing="5">
+                                        <Label text="Filter by Category:" styleClass="content"/>
+                                        <ChoiceBox fx:id="categoryFilter" prefWidth="150" />
+                                    </HBox>
+                                    <HBox spacing="5">
+                                        <Label text="Location:" styleClass="content"/>
+                                        <ChoiceBox fx:id="locationFilter" prefWidth="150" />
+                                    </HBox>
+                                    <Button fx:id="filterButton" text="Apply Filters" onAction="#handleFilter" />
+                                </children>
+                            </HBox>
+
+                            <ScrollPane fitToWidth="true" prefHeight="620" styleClass="scrollPane">
+                                <content>
+                                    <TilePane fx:id="itemTilePane"
+                                              hgap="20" vgap="20"
+                                              prefColumns="3"
+                                              style="-fx-padding: 10"/>
+                                </content>
+                            </ScrollPane>
+                        </children>
+                    </VBox>
+
+                    <!-- RIGHT SIDE: Cart -->
+                    <VBox fx:id="cartPane" spacing="10"
+                          prefWidth="250" maxWidth="300"
+                          prefHeight="720"
+                          style="-fx-background-color: rgba(255,255,255,0.85); -fx-padding: 10; -fx-border-color: #ccc; -fx-border-radius: 10; -fx-background-radius: 10;">
+                        <children>
+                            <Label text="🛒 Claim Cart" style="-fx-font-size: 18px; -fx-font-weight: bold;" />
+
+                            <ScrollPane fitToWidth="true" vbarPolicy="AS_NEEDED" prefHeight="650">
+                                <content>
+                                    <VBox fx:id="cartItemList" spacing="5" />
+                                </content>
+                            </ScrollPane>
+
+                            <Button text="Confirm All" onAction="#handleConfirmAllSelected" />
+                        </children>
+                    </VBox>
+                </children>
+            </HBox>
+        </children>
+    </AnchorPane>
+</StackPane>

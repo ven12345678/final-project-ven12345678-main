@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.media.MediaView?>
+
+<AnchorPane fx:id="rootPane" prefHeight="400.0" prefWidth="600.0" stylesheets="@Styles.css" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/23.0.1" fx:controller="my.resq.app.view.AuthenticationController">
+
+    <children>
+
+        <!-- Fullscreen Background Video -->
+        <MediaView fx:id="mediaView" preserveRatio="false" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
+
+        <!-- Centered StackPane for Frame -->
+        <StackPane AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+
+            <AnchorPane maxHeight="400" maxWidth="400" style="-fx-background-color: rgba(232, 232, 232,0.85); -fx-background-radius: 10; -fx-padding: 20;">
+                <children>
+
+                    <!-- LOGIN VIEW -->
+                    <GridPane fx:id="loginView" alignment="CENTER" hgap="10" vgap="10" visible="true"
+                              AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0"
+                              AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+
+                        <Label text="Login" style="-fx-font-size: 28px; -fx-font-family: 'Segoe UI';"
+                               GridPane.columnSpan="2" GridPane.rowIndex="0" GridPane.halignment="CENTER" />
+
+                        <Label text="Username:" GridPane.rowIndex="1" GridPane.columnIndex="0" />
+                        <TextField fx:id="loginUsernameField" promptText="Username" GridPane.rowIndex="1" GridPane.columnIndex="1" />
+
+                        <Label text="Password:" GridPane.rowIndex="2" GridPane.columnIndex="0" />
+                        <PasswordField fx:id="loginPasswordField" promptText="Password" GridPane.rowIndex="2" GridPane.columnIndex="1" />
+
+                        <Label fx:id="loginErrorLabel" textFill="red" GridPane.rowIndex="3" GridPane.columnIndex="1" />
+
+                        <Button text="Login" onAction="#handleLogin"
+                                GridPane.rowIndex="4" GridPane.columnIndex="0"
+                                GridPane.columnSpan="2" GridPane.halignment="CENTER"/>
+                        <Hyperlink text="Don't have an account? Sign up"
+                                   onAction="#showSignUpView"
+                                   GridPane.rowIndex="6" GridPane.columnSpan="2"
+                                   GridPane.halignment="CENTER"/>
+                    </GridPane>
+
+                    <!-- SIGN UP VIEW -->
+                    <GridPane fx:id="signUpView" alignment="CENTER" hgap="10" vgap="10" visible="false"
+                              AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0"
+                              AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+
+                        <Label text="Sign Up" style="-fx-font-size: 28px; -fx-font-family: 'Segoe UI';"
+                               GridPane.columnSpan="2" GridPane.rowIndex="0" GridPane.halignment="CENTER" />
+
+                        <Label text="Username:" GridPane.rowIndex="1" GridPane.columnIndex="0" />
+                        <TextField fx:id="signUpUsernameField" promptText="Username" GridPane.rowIndex="1" GridPane.columnIndex="1" />
+
+                        <Label text="Password:" GridPane.rowIndex="2" GridPane.columnIndex="0" />
+                        <PasswordField fx:id="signUpPasswordField" promptText="Password" GridPane.rowIndex="2" GridPane.columnIndex="1" />
+
+                        <Label text="Confirm Password:" GridPane.rowIndex="3" GridPane.columnIndex="0" />
+                        <PasswordField fx:id="confirmPasswordField" promptText="Confirm Password" GridPane.rowIndex="3" GridPane.columnIndex="1" />
+
+                        <Label fx:id="signUpErrorLabel" textFill="red" GridPane.rowIndex="4" GridPane.columnIndex="1" />
+
+                        <Button text="Sign Up" onAction="#handleSignUp"
+                                GridPane.rowIndex="5" GridPane.columnIndex="0"
+                                GridPane.columnSpan="2" GridPane.halignment="CENTER"/>
+
+                        <Hyperlink text="Already have an account? Log in"
+                                   onAction="#showLoginView"
+                                   GridPane.rowIndex="6" GridPane.columnSpan="2"
+                                   GridPane.halignment="CENTER"/>
+
+                    </GridPane>
+
+                </children>
+            </AnchorPane>
+
+        </StackPane>
+
+    </children>
+</AnchorPane>
